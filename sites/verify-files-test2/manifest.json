@@ -1,0 +1,12 @@
+{
+  "slug": "verify-files-test2",
+  "title": "Verify Test",
+  "type": "files",
+  "entryFile": "index.html",
+  "fileCount": 2,
+  "files": [
+    "index.html",
+    "style.css"
+  ],
+  "createdAt": 1796896379344
+}
