@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Project Finder</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --card: rgba(255,255,255,.82);
+      --text: #171719;
+      --muted: #86868b;
+      --blue: #007aff;
+      --line: rgba(60,60,67,.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    }
+    main { width: min(100%, 430px); }
+    .card {
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: 0 18px 55px rgba(0,0,0,.07);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+    input {
+      width: 100%;
+      height: 58px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      outline: none;
+      background: rgba(118,118,128,.08);
+      color: var(--text);
+      font: 500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(0,122,255,.12);
+    }
+    input::placeholder { color: #a1a1a6; }
+    #result {
+      display: none;
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      animation: appear .22s ease-out;
+    }
+    #result.show { display: block; }
+    .number {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: .04em;
+      margin-bottom: 9px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(21px, 5vw, 27px);
+      line-height: 1.2;
+      letter-spacing: -.035em;
+      font-weight: 700;
+    }
+    .experiment {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: #626267;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .error {
+      color: #d93025;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --bg:#000; --card:rgba(28,28,30,.88); --text:#f5f5f7; --muted:#98989f; --line:rgba(255,255,255,.12); }
+      input { background:rgba(118,118,128,.18); color:var(--text); }
+      #result { background:#1c1c1e; }
+      .experiment { color:#b7b7bd; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <input id="roll" type="number" inputmode="numeric" min="1" max="28"
+             placeholder="Enter roll number" aria-label="Enter roll number" autocomplete="off">
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </main>
+  <script>
+    const projects = [
+      ["Study of Oxalate Ion Content in Guava Fruit", "To study the presence of oxalate ion content in guava fruit at different stages of ripening."],
+      ["Study of the Quantity of Casein Present in Different Samples of Milk", "To study the quantity of casein present in different samples of milk."],
+      ["Preparation of Soyabean Milk and its Comparison with Natural Milk", "Preparation of soyabean milk and its comparison with natural milk with respect to curd formation, effect of temperature and taste."],
+      ["Study of Effect of Potassium Bisulphite as Food Preservative Under Various Conditions", "To study the effect of potassium bisulphite as food preservative under various conditions (concentration, time and temperature)."],
+      ["Comparative Study of the Rate of Fermentation of Various Food Materials", "Experiment 1: Compare fermentation rates of apple juice, orange juice and carrot juice. Experiment 2: Compare fermentation rates of wheat flour, gram flour, rice and potatoes."],
+      ["Extraction of Essential Oil Present in Saunf (Aniseed), Ajwain (Carum) and Illaichi (Cardamom)", "To extract essential oils present in Saunf (Aniseed), Ajwain (Carum) and Illaichi (Cardamom)."],
+      ["Study of Adulterants in Food-Stuffs", "Experiment 1: Detect adulterants in fat, oil and butter. Experiment 2: Detect adulterants in sugar. Experiment 3: Detect adulterants in chilli powder, turmeric powder and pepper."],
+      ["Preparation of an Alum from Scrap Aluminium", "To prepare potash alum from scrap aluminium."],
+      ["Study of the Effect of Metal Coupling on the Rusting of Iron", "To study the effect of metal coupling on rusting of iron."],
+      ["Preparation of Rayon Thread from Filter Paper", "To prepare rayon threads from filter papers using cuprammonium process."],
+      ["Dying of Fabrics", "To dye wool and cotton clothes with malachite green."],
+      ["Sterilization of Water with Bleaching Powder", "Determination of the dosage of bleaching powder required for sterilization or disinfection of different samples of water."],
+      ["Setting of Cement", "Experiment 1: Study the setting of mixtures of cement with lime, sand of different qualities, rice husk, fly-ash, etc. with respect to volume and strength. Experiment 2: Study mixtures of cement with sand, lime and fly-ash with respect to time and strength."],
+      ["Study of Presence of Insecticides and Pesticides in Fruits and Vegetables", "To study the presence of insecticides/pesticides (nitrogen-containing) in various fruits and vegetables."],
+      ["Comparative Study of Commercial Antacids", "To analyse the given samples of commercial antacids by determining the amount of hydrochloric acid they can neutralize."],
+      ["Study of Constituents of an Alloy", "To analyse a sample of brass qualitatively."]
+    ];
+
+    const input = document.getElementById("roll");
+    const result = document.getElementById("result");
+
+    function showProject() {
+      const roll = Number(input.value);
+      if (!input.value) {
+        result.className = "";
+        result.innerHTML = "";
+        return;
+      }
+      if (!Number.isInteger(roll) || roll < 1 || roll > 28) {
+        result.className = "show";
+        result.innerHTML = '<div class="error">Enter a roll number from 1 to 28.</div>';
+        return;
+      }
+      const projectNo = ((roll - 1) % 16) + 1;
+      const [name, experiment] = projects[projectNo - 1];
+      result.className = "show";
+      result.innerHTML = `
+        <div class="number">PROJECT ${projectNo} · ROLL NO. ${roll}</div>
+        <h1>${name}</h1>
+        <div class="experiment">${experiment}</div>
+      `;
+    }
+    input.addEventListener("input", showProject);
+  </script>
+</body>
+</html>
