@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>English Core To-Do</title>
+<meta name="claude:search" content="A simple iOS-style to-do list for Class 12 English Core pre-board preparation. Tap the circles to tick off chapters and writing formats, add your own tasks, and track progress. Looks like Apple Reminders.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--text:#000;--sub:#8e8e93;--sep:#c6c6c8;--blue:#007aff;--red:#ff3b30;--green:#34c759;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--text:#fff;--sub:#8e8e93;--sep:#38383a;--blue:#0a84ff;--red:#ff453a;--green:#30d158}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:14px}
+button{font:inherit;border:0;background:none;color:var(--blue);cursor:pointer;padding:0}
+h1{font-size:34px;font-weight:700;letter-spacing:.3px;margin:6px 0 4px}
+.prog{color:var(--sub);font-size:15px;margin-bottom:8px}
+.bar{height:6px;background:var(--sep);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+h2{font-size:13px;font-weight:400;text-transform:uppercase;color:var(--sub);margin:24px 16px 6px;display:flex;justify-content:space-between}
+.list{background:var(--card);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:54px;right:0;height:.5px;background:var(--sep)}
+.chk{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--sub);display:grid;place-items:center;color:#fff;font-size:14px}
+.row.done .chk{background:var(--blue);border-color:var(--blue)}
+.row.done .t{color:var(--sub);text-decoration:line-through}
+.txt{flex:1;min-width:0}
+.t{display:block}
+.s{display:block;font-size:13px;color:var(--sub)}
+.del{display:none;flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:16px;line-height:22px;text-align:center}
+.edit .del{display:block}
+.add{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:.5px solid var(--sep)}
+.add div{max-width:640px;margin:0 auto;display:flex;gap:10px}
+input{flex:1;font:inherit;color:var(--text);background:var(--card);border:0;border-radius:10px;padding:10px 14px;outline:none}
+.add button{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span></span><button id="editBtn">Edit</button></header>
+<h1>English Core</h1>
+<div class="prog" id="prog"></div>
+<div class="bar"><i id="fill"></i></div>
+<div id="app"></div>
+</div>
+<div class="add"><div><input id="inp" placeholder="New task" enterkeyhint="done"><button id="addBtn">Add</button></div></div>
+<script>
+var KEY="eng-core-todo-v2",edit=false;
+function mk(a){return a.map(function(x){var p=x.split("|");return{t:p[0],s:p[1]||"",d:false,f:true}})}
+var def=[
+{n:"Reading Skills",i:mk(["Unseen passage|Q1 · 12 marks","Case-based passage|Q2 · 10 marks"])},
+{n:"Writing Skills",i:mk(["Notice|Q3 · 4 marks","Invitation and Reply|Q4 · 4 marks","Letter (Job / Editor)|Q5 · 5 marks","Article / Report|Q6 · 5 marks"])},
+{n:"Flamingo · Prose",i:mk(["The Last Lesson|Q9","Lost Spring|Q12","Deep Water|Q12","The Rattrap|Q10","Indigo|Q9","Poets and Pancakes|Q10","The Interview|Q10","Going Places|Q10"])},
+{n:"Flamingo · Poetry",i:mk(["My Mother at Sixty-Six|Q10","Keeping Quiet|Q7","A Thing of Beauty|Q10","A Roadside Stand|Q7, Q12","Aunt Jennifer’s Tigers|Q7"])},
+{n:"Vistas",i:mk(["The Third Level|Q8, Q11","The Tiger King|Q13","Journey to the End of the Earth|Q11","The Enemy|Q11","On the Face of It|Q8","Memories of Childhood|Q13","The Cutting of My Long Hair|Part of Memories of Childhood","We Too are Human Beings|Part of Memories of Childhood"])}
+];
+var saved={done:[],del:[],mine:[]};
+try{var r=localStorage.getItem(KEY);if(r)saved=JSON.parse(r)}catch(e){}
+var data=def.map(function(g){
+  return{n:g.n,i:g.i.filter(function(x){return saved.del.indexOf(g.n+"|"+x.t)<0}).map(function(x){x.d=saved.done.indexOf(g.n+"|"+x.t)>=0;return x})};
+});
+if(saved.mine.length)data.push({n:"My Tasks",i:saved.mine.map(function(x){return{t:x.t,s:"",d:!!x.d}})});
+function save(){
+  var o={done:[],del:[],mine:[]};
+  def.forEach(function(g){
+    var cur=data.filter(function(x){return x.n===g.n})[0];
+    g.i.forEach(function(x){
+      var k=g.n+"|"+x.t,it=cur&&cur.i.filter(function(y){return y.t===x.t})[0];
+      if(!it)o.del.push(k);else if(it.d)o.done.push(k);
+    });
+  });
+  var m=data.filter(function(x){return x.n==="My Tasks"})[0];
+  if(m)o.mine=m.i.map(function(x){return{t:x.t,d:x.d}});
+  try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+  var tot=0,dn=0,h="";
+  data.forEach(function(g,gi){
+    var gd=g.i.filter(function(x){return x.d}).length;tot+=g.i.length;dn+=gd;
+    h+='<h2><span>'+esc(g.n)+'</span><span>'+gd+'/'+g.i.length+'</span></h2><div class="list'+(edit?' edit':'')+'">';
+    g.i.forEach(function(x,ii){
+      h+='<div class="row'+(x.d?' done':'')+'" data-g="'+gi+'" data-i="'+ii+'"><span class="del" data-del="1">−</span><span class="chk">'+(x.d?'✓':'')+'</span><span class="txt"><span class="t">'+esc(x.t)+'</span>'+(x.s?'<span class="s">'+esc(x.s)+'</span>':'')+'</span></div>';
+    });
+    h+='</div>';
+  });
+  document.getElementById("app").innerHTML=h;
+  document.getElementById("prog").textContent=dn+" of "+tot+" done";
+  document.getElementById("fill").style.width=(tot?dn/tot*100:0)+"%";
+  document.getElementById("editBtn").textContent=edit?"Done":"Edit";
+}
+document.getElementById("app").addEventListener("click",function(e){
+  var row=e.target.closest(".row");if(!row)return;
+  var g=+row.dataset.g,i=+row.dataset.i;
+  if(e.target.dataset.del){var n=data[g].n;data[g].i.splice(i,1);save();if(!data[g].i.length)data.splice(g,1);render();return}
+  if(!edit)data[g].i[i].d=!data[g].i[i].d;
+  save();render();
+});
+document.getElementById("editBtn").onclick=function(){edit=!edit;render()};
+function add(){
+  var inp=document.getElementById("inp"),v=inp.value.trim();if(!v)return;
+  var g=data.filter(function(x){return x.n==="My Tasks"})[0];
+  if(!g){g={n:"My Tasks",i:[]};data.push(g)}
+  g.i.push({t:v,s:"",d:false});inp.value="";save();render();
+}
+document.getElementById("addBtn").onclick=add;
+document.getElementById("inp").addEventListener("keydown",function(e){if(e.key==="Enter")add()});
+render();
+</script>
+</body>
+</html>
