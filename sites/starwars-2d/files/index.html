@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Wars 2D Game</title>
+<style>
+    body{margin:0;background:#000;color:#fff;font-family:'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}
+    h1{margin:0.5rem;font-size:2rem;letter-spacing:2px}
+    #gameCanvas{background:#111;display:block;border:2px solid #444}
+    #overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:2;transition:opacity .3s}
+    #overlay.hidden{opacity:0;pointer-events:none}
+    button{padding:.6rem 1.2rem;font-size:1rem;background:#0066ff;color:#fff;border:none;border-radius:4px;cursor:pointer;transition:background .2s}
+    button:hover{background:#0055dd}
+</style>
+</head>
+<body>
+<h1>Star Wars 2D Shooter</h1>
+<canvas id="gameCanvas" width="480" height="640"></canvas>
+<div id="overlay"><button id="startBtn">Start Game</button></div>
+<script>
+(() => {
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('overlay');
+    const startBtn = document.getElementById('startBtn');
+    const W = canvas.width, H = canvas.height;
+    let keys = {};
+    let player, bullets = [], enemies = [], stars = [], score = 0, gameOver = false;
+
+    // utilities
+    function rand(min, max){return Math.random()*(max-min)+min;}
+    function rectIntersect(a,b){return a.x<a.x+b.w && a.x+a.w>b.x && a.y<a.y+b.h && a.y+a.h>b.y;}
+
+    // starfield
+    for(let i=0;i<100;i++) stars.push({x:rand(0,W), y:rand(0,H), r:rand(0.5,1.5), speed:rand(0.2,0.6)});
+    function drawStars(){
+        ctx.fillStyle='#fff';
+        stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();});
+    }
+    function updateStars(){
+        stars.forEach(s=>{s.y+=s.speed; if(s.y>H){s.y=0; s.x=rand(0,W);}});
+    }
+
+    // player ship
+    function createPlayer(){
+        player = {x:W/2-15, y:H-60, w:30, h:30, speed:4};
+    }
+    function drawPlayer(){
+        ctx.fillStyle='#0ff';
+        ctx.beginPath();
+        ctx.moveTo(player.x, player.y+player.h);
+        ctx.lineTo(player.x+player.w/2, player.y);
+        ctx.lineTo(player.x+player.w, player.y+player.h);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    // bullets
+    function shoot(){
+        bullets.push({x:player.x+player.w/2-2, y:player.y-10, w:4, h:10, speed:6});
+    }
+    function updateBullets(){
+        bullets.forEach(b=>b.y-=b.speed);
+        bullets = bullets.filter(b=>b.y+b.h>0);
+    }
+    function drawBullets(){
+        ctx.fillStyle='#ff0';
+        bullets.forEach(b=>ctx.fillRect(b.x,b.y,b.w,b.h));
+    }
+
+    // enemies (TIE fighters)
+    function spawnEnemy(){
+        const size = rand(20,35);
+        enemies.push({x:rand(0,W-size), y:-size, w:size, h:size, speed:rand(1,2)});
+    }
+    function updateEnemies(){
+        enemies.forEach(e=>e.y+=e.speed);
+        enemies = enemies.filter(e=>e.y<H);
+    }
+    function drawEnemies(){
+        ctx.fillStyle='#f00';
+        enemies.forEach(e=>{
+            ctx.beginPath();
+            ctx.moveTo(e.x, e.y+e.h);
+            ctx.lineTo(e.x+e.w/2, e.y);
+            ctx.lineTo(e.x+e.w, e.y+e.h);
+            ctx.closePath();
+            ctx.fill();
+        });
+    }
+
+    // collision & score
+    function checkCollisions(){
+        bullets.forEach((b,i)=>{
+            enemies.forEach((e,j)=>{
+                if(rectIntersect(b,e)){
+                    bullets.splice(i,1);
+                    enemies.splice(j,1);
+                    score+=10;
+                }
+            });
+        });
+        enemies.forEach(e=>{
+            if(rectIntersect(e,player)) gameOver=true;
+        });
+    }
+
+    // UI
+    function drawScore(){
+        ctx.fillStyle='#fff';
+        ctx.font='16px sans-serif';
+        ctx.fillText('Score: '+score,10,20);
+    }
+    function drawGameOver(){
+        ctx.fillStyle='rgba(0,0,0,0.7)';
+        ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='#fff';
+        ctx.textAlign='center';
+        ctx.font='24px sans-serif';
+        ctx.fillText('Game Over',W/2,H/2-20);
+        ctx.font='18px sans-serif';
+        ctx.fillText('Score: '+score, W/2, H/2+10);
+        ctx.fillText('Press F5 to restart', W/2, H/2+40);
+    }
+
+    // main loop
+    let lastSpawn=0;
+    function loop(timestamp){
+        ctx.clearRect(0,0,W,H);
+        updateStars(); drawStars();
+        if(!gameOver){
+            // player movement
+            if(keys['ArrowLeft']) player.x-=player.speed;
+            if(keys['ArrowRight']) player.x+=player.speed;
+            player.x=Math.max(0,Math.min(W-player.w,player.x));
+            drawPlayer();
+            // bullets
+            updateBullets(); drawBullets();
+            // enemies
+            if(timestamp-lastSpawn>1500){spawnEnemy(); lastSpawn=timestamp;}
+            updateEnemies(); drawEnemies();
+            // collisions
+            checkCollisions();
+            drawScore();
+        } else {
+            drawGameOver();
+        }
+        requestAnimationFrame(loop);
+    }
+
+    // controls
+    window.addEventListener('keydown',e=>{keys[e.key]=true; if(e.key===' '&& !gameOver) shoot();});
+    window.addEventListener('keyup',e=>{keys[e.key]=false});
+
+    startBtn.addEventListener('click',()=>{
+        overlay.classList.add('hidden');
+        createPlayer();
+        requestAnimationFrame(loop);
+    });
+})();
+</script>
+</body>
+</html>
