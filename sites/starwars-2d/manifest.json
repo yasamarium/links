@@ -1,0 +1,13 @@
+{
+  "slug": "starwars-2d",
+  "title": "Star Wars 2D Game",
+  "type": "files",
+  "entryFile": "index.html",
+  "fileCount": 1,
+  "files": [
+    "index.html"
+  ],
+  "source": "tunsa_agent",
+  "createdAt": 1798041349675,
+  "updatedAt": 1798041349675
+}
