@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stellar Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Professional full‑stack designer and front‑end engineer showcasing high‑impact UI/UX projects, technical expertise, and client testimonials.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -82,6 +83,15 @@ nav .links a::after{
 }
 nav .links a:hover::after{width:100%;}
 nav .cta{margin-left:1.5rem;}
+nav .social{
+  display:flex;
+  gap:.8rem;
+  margin-left:1.5rem;
+}
+nav .social a{
+  color:#fff;
+  font-size:1.2rem;
+}
 nav .hamburger{
   display:none;
   flex-direction:column;
@@ -93,6 +103,7 @@ nav .hamburger span{
 }
 @media(max-width:768px){
   nav .links{display:none;}
+  nav .social{display:none;}
   nav .hamburger{display:flex;}
 }
 .drawer{
@@ -285,7 +296,12 @@ h2{
   flex-direction:column;
   gap:1rem;
 }
-.contact input, .contact textarea{
+.contact label{
+  font-size:.9rem;
+  color:var(--color-muted);
+}
+.contact input,
+.contact textarea{
   padding:.8rem;
   border:none;
   border-radius:var(--radius);
@@ -341,6 +357,10 @@ footer a:hover{color:#fff;}
       <a href="#testimonials">Testimonials</a>
       <a href="#contact">Contact</a>
     </div>
+    <div class="social">
+      <a href="https://linkedin.com/in/stellar" aria-label="LinkedIn" target="_blank">in</a>
+      <a href="https://github.com/stellar" aria-label="GitHub" target="_blank">GH</a>
+    </div>
     <button class="cta">Resume</button>
     <div class="hamburger" aria-label="Menu" tabindex="0">
       <span></span><span></span><span></span>
@@ -357,7 +377,7 @@ footer a:hover{color:#fff;}
 
 <section class="hero">
   <div class="content reveal">
-    <div class="badge">Full‑Stack Designer</div>
+    <div class="badge">Full‑Stack Designer & Engineer</div>
     <h1>Crafting Digital Experiences That Shine</h1>
     <p>From pixel‑perfect UI to seamless front‑end code, I turn ideas into elegant, performant products.</p>
     <div class="cta-group">
@@ -375,36 +395,50 @@ footer a:hover{color:#fff;}
   </div>
 </section>
 
+<!-- Professional Summary -->
+<section id="summary" class="summary">
+  <div class="container reveal">
+    <h2>Professional Summary</h2>
+    <p style="max-width:800px;margin:auto;color:var(--color-muted);text-align:center;">
+      I am a seasoned UI/UX designer and front‑end engineer with a proven track record of delivering
+      high‑impact digital products for startups and enterprises. My expertise spans modern JavaScript
+      frameworks (React, Vue), data visualization (D3), and performance‑focused development. I thrive
+      at the intersection of design and code, ensuring every interface is both beautiful and
+      technically robust.
+    </p>
+  </div>
+</section>
+
 <section id="projects" class="projects">
   <div class="container">
     <h2 class="reveal">Selected Projects</h2>
     <div class="grid">
       <div class="project-card reveal">
-        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="Project thumbnail">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="AI‑Driven Dashboard">
         <div class="info">
           <h3>AI‑Driven Dashboard</h3>
-          <p>React, D3, Node.js – Real‑time analytics with a sleek dark UI.</p>
+          <p>React, D3, Node.js – Real‑time analytics with a sleek dark UI, supporting 10k+ concurrent users.</p>
         </div>
       </div>
       <div class="project-card reveal">
-        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="Project thumbnail">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="eCommerce Platform">
         <div class="info">
           <h3>eCommerce Platform</h3>
-          <p>Vue, Stripe, GraphQL – Scalable storefront with headless CMS.</p>
+          <p>Vue, Stripe, GraphQL – Scalable storefront with headless CMS, increasing client sales by 30%.</p>
         </div>
       </div>
       <div class="project-card reveal">
-        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="Project thumbnail">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="Mobile App UI Kit">
         <div class="info">
           <h3>Mobile App UI Kit</h3>
-          <p>Figma, React Native – 150+ reusable components for fast prototyping.</p>
+          <p>Figma, React Native – 150+ reusable components, cutting development time by 40% for client apps.</p>
         </div>
       </div>
       <div class="project-card reveal">
-        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="Project thumbnail">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="Brand Identity System">
         <div class="info">
           <h3>Brand Identity System</h3>
-          <p>Illustrator, CSS‑Animations – Cohesive visual language for a tech startup.</p>
+          <p>Illustrator, CSS‑Animations – Cohesive visual language for a tech startup, boosting brand recall.</p>
         </div>
       </div>
     </div>
@@ -464,9 +498,12 @@ footer a:hover{color:#fff;}
   <div class="container">
     <h2 class="reveal">Let’s Build Something Great</h2>
     <form id="contactForm" class="reveal" novalidate>
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Email Address" required>
-      <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your Name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Email Address" required>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
       <button type="submit">Send Message</button>
     </form>
   </div>
@@ -486,7 +523,9 @@ footer a:hover{color:#fff;}
       <a href="#contact">Contact</a>
     </div>
     <div>
-      <a href="mailto:hello@stellar.dev">hello@stellar.dev</a>
+      <a href="mailto:hello@stellar.dev">hello@stellar.dev</a><br>
+      <a href="https://linkedin.com/in/stellar" target="_blank">LinkedIn</a> |
+      <a href="https://github.com/stellar" target="_blank">GitHub</a>
     </div>
   </div>
 </footer>
