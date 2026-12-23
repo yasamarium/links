@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving Sky</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:sans-serif;background:#87ceeb;}
+.sky{position:relative;width:100%;height:100%;overflow:hidden;}
+.cloud{position:absolute;background:rgba(255,255,255,0.8);border-radius:50%;filter:blur(2px);}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:inherit;}
+.cloud{width:200px;height:60px;animation:move 30s linear infinite;}
+.cloud::before{width:120px;height:120px;top:-30px;left:10px;}
+.cloud::after{width:150px;height:150px;top:-45px;right:-30px;}
+@keyframes move{0%{transform:translateX(-250px);}100%{transform:translateX(110%);}}
+@media (prefers-reduced-motion: reduce){.cloud{animation:none;}}
+.content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;text-shadow:0 0 5px rgba(0,0,0,0.5);font-size:2rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="sky" id="sky">
+<div class="cloud" style="top:10%;animation-duration:25s;left:-200px;"></div>
+<div class="cloud" style="top:30%;animation-duration:35s;left:-250px;"></div>
+<div class="cloud" style="top:55%;animation-duration:28s;left:-220px;"></div>
+<div class="cloud" style="top:70%;animation-duration:32s;left:-240px;"></div>
+<div class="content">Look up… the sky is always moving.</div>
+</div>
+<script>
+const sky=document.getElementById('sky');
+function addCloud(){
+  const cloud=document.createElement('div');
+  cloud.className='cloud';
+  cloud.style.top=Math.random()*80+'%';
+  cloud.style.animationDuration=20+Math.random()*15+'s';
+  cloud.style.left='-250px';
+  sky.appendChild(cloud);
+  setTimeout(()=>cloud.remove(),30000);
+}
+setInterval(addCloud,8000);
+</script>
+</body>
+</html>
