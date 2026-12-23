@@ -1,0 +1,13 @@
+{
+  "slug": "novademo",
+  "title": "NovaDemo",
+  "type": "files",
+  "entryFile": "index.html",
+  "fileCount": 1,
+  "files": [
+    "index.html"
+  ],
+  "source": "tunsa_agent",
+  "createdAt": 1798040605240,
+  "updatedAt": 1798040605240
+}
