@@ -1,0 +1,13 @@
+{
+  "slug": "chatmate",
+  "title": "ChatMate – AI Conversational Assistant",
+  "type": "files",
+  "entryFile": "index.html",
+  "fileCount": 1,
+  "files": [
+    "index.html"
+  ],
+  "source": "tunsa_agent",
+  "createdAt": 1798042211563,
+  "updatedAt": 1798042211563
+}
