@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stellar Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-bg:#090b0f;
+  --color-surface:rgba(255,255,255,0.08);
+  --color-primary:#4e9af1;
+  --color-text:#e0e0e0;
+  --color-muted:#777;
+  --font-display:'Playfair Display',serif;
+  --font-body:'Space Grotesk',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:8px;
+  --transition:0.3s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--color-bg);
+  color:var(--color-text);
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+ul{list-style:none;}
+button{
+  cursor:pointer;
+  border:none;
+  background:var(--color-primary);
+  color:#fff;
+  padding:.6rem 1.2rem;
+  border-radius:var(--radius);
+  font-family:var(--font-body);
+  transition:var(--transition);
+}
+button:hover{background:#3a7dc9;}
+nav{
+  position:sticky;
+  top:0;
+  backdrop-filter:blur(12px);
+  background:rgba(9,11,15,0.85);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  z-index:1000;
+}
+nav .container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1rem 2rem;
+}
+nav .logo{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+}
+nav .logo svg{width:32px;height:32px;fill:var(--color-primary);}
+nav .links{
+  display:flex;
+  gap:1.5rem;
+}
+nav .links a{
+  position:relative;
+  padding:.2rem 0;
+}
+nav .links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:2px;
+  width:0;
+  background:var(--color-primary);
+  transition:var(--transition);
+}
+nav .links a:hover::after{width:100%;}
+nav .cta{margin-left:1.5rem;}
+nav .hamburger{
+  display:none;
+  flex-direction:column;
+  gap:4px;
+}
+nav .hamburger span{
+  width:24px;height:2px;background:#fff;
+  transition:var(--transition);
+}
+@media(max-width:768px){
+  nav .links{display:none;}
+  nav .hamburger{display:flex;}
+}
+.drawer{
+  position:fixed;
+  top:0;right:-100%;
+  width:250px;
+  height:100vh;
+  background:var(--color-bg);
+  backdrop-filter:blur(8px);
+  transition:right var(--transition);
+  padding:2rem 1rem;
+  display:flex;
+  flex-direction:column;
+  gap:1.5rem;
+}
+.drawer.open{right:0;}
+.drawer a{color:var(--color-text);}
+.hero{
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(78,154,241,.15),transparent 60%);
+}
+.hero .content{
+  max-width:800px;
+  text-align:center;
+  z-index:1;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  margin-bottom:.5rem;
+  color:var(--color-primary);
+}
+.hero .badge{
+  display:inline-block;
+  background:var(--color-primary);
+  color:#fff;
+  padding:.2rem .8rem;
+  border-radius:12px;
+  font-size:.85rem;
+  margin-bottom:1rem;
+}
+.hero p{
+  font-size:1.1rem;
+  margin-bottom:2rem;
+  color:var(--color-muted);
+}
+.hero .cta-group{
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+}
+.hero .showcase{
+  position:absolute;
+  top:20%;
+  right:5%;
+  width:260px;
+  height:360px;
+  background:var(--color-surface);
+  border-radius:var(--radius);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,0.08);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.hero .showcase .preview{
+  flex:1;
+  background:linear-gradient(135deg,#1a1e24,#090b0f);
+}
+.hero .showcase .info{
+  padding:.8rem;
+  font-size:.85rem;
+  color:var(--color-muted);
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.hero .showcase .info span{
+  display:block;
+}
+section{padding:4rem 2rem;}
+section .container{max-width:1200px;margin:auto;}
+h2{
+  font-family:var(--font-display);
+  font-size:2rem;
+  text-align:center;
+  margin-bottom:2rem;
+  color:var(--color-primary);
+}
+.grid{
+  display:grid;
+  gap:2rem;
+}
+.projects .grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.project-card{
+  background:var(--color-surface);
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.05);
+  transition:var(--transition);
+}
+.project-card:hover{transform:translateY(-4px);}
+.project-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.project-card .info{
+  padding:1rem;
+}
+.project-card .info h3{
+  font-family:var(--font-display);
+  margin-bottom:.5rem;
+  color:var(--color-primary);
+}
+.project-card .info p{
+  font-size:.9rem;
+  color:var(--color-muted);
+}
+.skills{
+  background:var(--color-surface);
+  border-radius:var(--radius);
+  padding:2rem;
+}
+.skill-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  justify-content:center;
+}
+.skill{
+  background:rgba(255,255,255,0.05);
+  padding:.5rem 1rem;
+  border-radius:12px;
+  font-size:.9rem;
+}
+.testimonials{
+  background:var(--color-bg);
+}
+.testimonial-card{
+  background:var(--color-surface);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  border:1px solid rgba(255,255,255,0.05);
+}
+.testimonial-card p{
+  font-style:italic;
+  margin-bottom:.8rem;
+}
+.testimonial-card .author{
+  text-align:right;
+  font-weight:600;
+  color:var(--color-primary);
+}
+.faq .faq-item{
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.faq .question{
+  padding:1rem;
+  cursor:pointer;
+  position:relative;
+}
+.faq .question::after{
+  content:"▾";
+  position:absolute;
+  right:1rem;
+  transition:var(--transition);
+}
+.faq .question.active::after{transform:rotate(180deg);}
+.faq .answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height var(--transition);
+  padding:0 1rem;
+}
+.faq .answer.open{max-height:200px;padding:1rem;}
+.contact form{
+  max-width:600px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+.contact input, .contact textarea{
+  padding:.8rem;
+  border:none;
+  border-radius:var(--radius);
+  background:rgba(255,255,255,0.07);
+  color:#fff;
+  font-family:var(--font-body);
+}
+.contact button{align-self:flex-start;}
+.toast{
+  position:fixed;
+  bottom:1.5rem;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--color-primary);
+  color:#fff;
+  padding:.8rem 1.5rem;
+  border-radius:var(--radius);
+  opacity:0;
+  transition:opacity .4s;
+}
+.toast.show{opacity:1;}
+footer{
+  background:#111;
+  color:#bbb;
+  padding:2rem;
+}
+footer .flex{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:2rem;
+}
+footer a:hover{color:#fff;}
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,var(--transition);}
+.reveal.visible{opacity:1;transform:none;}
+/* Custom scrollbar */
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:rgba(255,255,255,0.05);}
+::-webkit-scrollbar-thumb{background:var(--color-primary);border-radius:4px;}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <div class="logo">
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/></svg>
+      <span>Stellar</span>
+    </div>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="cta">Resume</button>
+    <div class="hamburger" aria-label="Menu" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="drawer" id="drawer">
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+  <button class="cta">Resume</button>
+</div>
+
+<section class="hero">
+  <div class="content reveal">
+    <div class="badge">Full‑Stack Designer</div>
+    <h1>Crafting Digital Experiences That Shine</h1>
+    <p>From pixel‑perfect UI to seamless front‑end code, I turn ideas into elegant, performant products.</p>
+    <div class="cta-group">
+      <button onclick="scrollToSection('projects')">View Work</button>
+      <button onclick="scrollToSection('contact')">Get In Touch</button>
+    </div>
+  </div>
+  <div class="showcase reveal">
+    <div class="preview"></div>
+    <div class="info">
+      <span>Projects: 12+</span>
+      <span>Clients: 8</span>
+      <span>Years: 4</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <div class="container">
+    <h2 class="reveal">Selected Projects</h2>
+    <div class="grid">
+      <div class="project-card reveal">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="Project thumbnail">
+        <div class="info">
+          <h3>AI‑Driven Dashboard</h3>
+          <p>React, D3, Node.js – Real‑time analytics with a sleek dark UI.</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="Project thumbnail">
+        <div class="info">
+          <h3>eCommerce Platform</h3>
+          <p>Vue, Stripe, GraphQL – Scalable storefront with headless CMS.</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="Project thumbnail">
+        <div class="info">
+          <h3>Mobile App UI Kit</h3>
+          <p>Figma, React Native – 150+ reusable components for fast prototyping.</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMwMCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMyMjIiIC8+PC9zdmc+" alt="Project thumbnail">
+        <div class="info">
+          <h3>Brand Identity System</h3>
+          <p>Illustrator, CSS‑Animations – Cohesive visual language for a tech startup.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills">
+  <div class="container reveal">
+    <h2>Core Skills</h2>
+    <div class="skill-list">
+      <div class="skill">UI/UX Design</div>
+      <div class="skill">React & Vue</div>
+      <div class="skill">Node.js & Express</div>
+      <div class="skill">GraphQL</div>
+      <div class="skill">Figma & Prototyping</div>
+      <div class="skill">Responsive Layouts</div>
+      <div class="skill">Performance Optimization</div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="testimonials">
+  <div class="container">
+    <h2 class="reveal">What Clients Say</h2>
+    <div class="grid">
+      <div class="testimonial-card reveal">
+        <p>“Stellar transformed our data platform into a visual masterpiece. The dashboard feels both powerful and intuitive.”</p>
+        <div class="author">— Maya L., CTO at DataPulse</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p>“The e‑commerce site launched ahead of schedule and sales jumped 30% after the redesign.”</p>
+        <div class="author">— Carlos R., Founder of ShopNest</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="container">
+    <h2 class="reveal">Frequently Asked Questions</h2>
+    <div class="faq-item reveal">
+      <div class="question">What is your design process?</div>
+      <div class="answer">I start with research and user mapping, move to wireframes, then high‑fidelity mockups, and finally handoff with detailed specs.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="question">How do you handle revisions?</div>
+      <div class="answer">Up to three rounds of revisions are included per project to ensure the final product meets expectations.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="question">What are your rates?</div>
+      <div class="answer">Rates vary by scope; typical projects start at $5,000. Contact me for a tailored quote.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 class="reveal">Let’s Build Something Great</h2>
+    <form id="contactForm" class="reveal" novalidate>
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<div class="toast" id="toast">Message sent!</div>
+
+<footer>
+  <div class="container flex">
+    <div>
+      <strong>Stellar Portfolio</strong><br>
+      © 2026 All rights reserved.
+    </div>
+    <div>
+      <a href="#projects">Projects</a> |
+      <a href="#skills">Skills</a> |
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <a href="mailto:hello@stellar.dev">hello@stellar.dev</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const drawer=document.getElementById('drawer');
+document.querySelector('.hamburger').addEventListener('click',()=>drawer.classList.toggle('open'));
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+// IntersectionObserver for reveal
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq .question').forEach(q=>{q.addEventListener('click',()=>{const active=document.querySelector('.faq .question.active');if(active&&active!==q){active.classList.remove('active');active.nextElementSibling.classList.remove('open');}q.classList.toggle('active');q.nextElementSibling.classList.toggle('open');});});
+
+// Contact form validation & toast
+const form=document.getElementById('contactForm');
+const toast=document.getElementById('toast');
+form.addEventListener('submit',e=>{e.preventDefault();let valid=true;Array.from(form.elements).forEach(el=>{if(el.required && !el.value.trim()){valid=false;el.style.border='1px solid #f55';}else{el.style.border='none';}});if(valid){toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3000);form.reset();}});
+</script>
+</body>
+</html>
