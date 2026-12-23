@@ -30,5 +30,13 @@
     "createdAt": 1798041351166,
     "updatedAt": 1798041351166,
     "version": 1
+  },
+  "b8ba73456025c4e5d616f4be86912396fa3ea72e0a559a3add883d8b94736f02": {
+    "slug": "chatmate",
+    "title": "ChatMate – AI Conversational Assistant",
+    "owner": "i3ieu",
+    "createdAt": 1798042213362,
+    "updatedAt": 1798042213362,
+    "version": 1
   }
 }
