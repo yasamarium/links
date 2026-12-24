@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Forge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-bg:#090b0f;
+  --color-surface:rgba(255,255,255,0.08);
+  --color-primary:#4fd1c5;
+  --color-text:#e5e7eb;
+  --color-muted:#9ca3af;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Space Grotesk',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:8px;
+  --transition:0.3s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--color-bg);
+  color:var(--color-text);
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
+img{max-width:100%;display:block;}
+/* Scrollbar */
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--color-primary);border-radius:4px;}
+/* Navbar */
+nav{
+  position:sticky;
+  top:0;
+  backdrop-filter:blur(12px);
+  background:rgba(9,11,15,0.85);
+  padding:0.5rem 2rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  z-index:1000;
+}
+.logo{display:flex;align-items:center;gap:0.5rem;}
+.logo svg{width:32px;height:32px;fill:var(--color-primary);}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-links a{font-weight:500;padding:0.25rem 0;position:relative;}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0;bottom:0;width:0;height:2px;background:var(--color-primary);
+  transition:width var(--transition);
+}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{width:100%;}
+.cta{background:var(--color-primary);color:#111;padding:0.5rem 1rem;border-radius:var(--radius);font-weight:600;transition:transform var(--transition);}
+.cta:hover{transform:scale(1.05);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger div{width:24px;height:2px;background:var(--color-text);}
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--color-bg);flex-direction:column;padding:1rem 2rem;}
+  .nav-links.active{display:flex;}
+  .hamburger{display:flex;}
+}
+/* Hero */
+.hero{
+  min-height:80vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem;
+  position:relative;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(79,209,197,0.2),transparent 60%);
+  z-index:-2;
+}
+.hero .glass{
+  background:var(--color-surface);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:var(--radius);
+  padding:2rem;
+  max-width:900px;
+  width:100%;
+}
+.badge{
+  display:inline-block;background:var(--color-primary);color:#111;padding:0.25rem 0.75rem;border-radius:9999px;font-size:0.875rem;font-weight:600;margin-bottom:1rem;
+}
+h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.5rem,6vw,4rem);
+  margin-bottom:0.75rem;
+}
+p.sub{
+  font-size:1.125rem;color:var(--color-muted);
+  margin-bottom:1.5rem;
+}
+.ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.ctas button{
+  background:var(--color-primary);
+  color:#111;
+  padding:0.75rem 1.5rem;
+  border-radius:var(--radius);
+  font-weight:600;
+  transition:transform var(--transition);
+}
+.ctas button:hover{transform:scale(1.03);}
+.metrics{display:flex;gap:2rem;justify-content:center;margin-top:2rem;}
+.metric{font-family:var(--font-mono);text-align:center;}
+.metric span{display:block;font-size:1.5rem;color:var(--color-primary);font-weight:600;}
+/* Showcase Card */
+.showcase{
+  margin-top:2rem;
+  position:relative;
+  width:100%;
+  max-width:500px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.showcase .card{
+  background:rgba(255,255,255,0.06);
+  border-radius:var(--radius);
+  padding:1rem;
+  border:1px solid rgba(255,255,255,0.12);
+  position:relative;
+  overflow:hidden;
+}
+.showcase .card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(79,209,197,0.15),transparent);
+  pointer-events:none;
+}
+.showcase svg{width:100%;height:auto;}
+/* Sections */
+section{padding:4rem 2rem;}
+.section-title{
+  text-align:center;
+  font-size:2rem;
+  margin-bottom:2rem;
+  font-weight:600;
+}
+.grid{
+  display:grid;
+  gap:2rem;
+}
+@media(min-width:768px){
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+}
+/* PDF Builder */
+#pdf-builder{
+  background:var(--color-surface);
+  border-radius:var(--radius);
+  padding:2rem;
+}
+#pdf-builder textarea{
+  width:100%;min-height:150px;padding:0.75rem;border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.04);color:var(--color-text);
+  font-family:var(--font-mono);font-size:0.95rem;
+}
+#pdf-builder .options{
+  display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap;
+}
+#pdf-builder .options label{
+  display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;
+}
+#pdf-builder button{
+  margin-top:1rem;background:var(--color-primary);color:#111;padding:0.75rem 1.5rem;border-radius:var(--radius);font-weight:600;
+}
+#toast{
+  position:fixed;bottom:2rem;right:2rem;background:var(--color-primary);color:#111;padding:0.75rem 1.25rem;border-radius:var(--radius);
+  opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;
+}
+#toast.show{opacity:1;transform:translateY(0);}
+ /* FAQ */
+ .faq-item{border-bottom:1px solid rgba(255,255,255,0.1);padding:1rem 0;}
+ .faq-question{font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+ .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.3s ease;}
+ .faq-item.active .faq-answer{max-height:200px;padding-top:0.5rem;}
+ /* Footer */
+ footer{
+   background:rgba(9,11,15,0.9);
+   color:var(--color-muted);
+   padding:2rem;
+   text-align:center;
+   font-size:0.9rem;
+ }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">
+    <svg viewBox="0 0 64 64"><path d="M32 4L12 60h40L32 4z"/></svg>
+    <span>PDF Forge</span>
+  </div>
+  <div class="nav-links" id="nav-links">
+    <a href="#features">Features</a>
+    <a href="#builder">Builder</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <button class="cta" onclick="document.getElementById('builder').scrollIntoView()">Create PDF</button>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="glass">
+    <div class="badge">Beta</div>
+    <h1>Craft PDFs Instantly</h1>
+    <p class="sub">Write, style, and download PDFs—all in your browser, no server required.</p>
+    <div class="ctas">
+      <button onclick="document.getElementById('builder').scrollIntoView()">Start Building</button>
+      <button onclick="alert('PDF Forge is open source and free!')">Learn More</button>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span>2 KB</span>Avg. File Size</div>
+      <div class="metric"><span>0 ms</span>Client‑Side Render</div>
+      <div class="metric"><span>∞</span>Unlimited Docs</div>
+    </div>
+    <div class="showcase">
+      <div class="card">
+        <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="180" height="240" rx="6" fill="rgba(255,255,255,0.06)"/>
+          <text x="100" y="50" text-anchor="middle" fill="var(--color-primary)" font-family="var(--font-mono)" font-size="14">PDF FORGE</text>
+          <text x="100" y="80" text-anchor="middle" fill="var(--color-muted)" font-family="var(--font-mono)" font-size="10">Your content here...</text>
+          <line x1="20" y1="120" x2="180" y2="120" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+          <text x="100" y="150" text-anchor="middle" fill="var(--color-primary)" font-family="var(--font-mono)" font-size="12">Page 1</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="grid grid-2">
+  <h2 class="section-title">Features</h2>
+  <div>
+    <h3>Live Markdown</h3>
+    <p>Write using markdown syntax and see a real‑time preview of the final PDF layout.</p>
+  </div>
+  <div>
+    <h3>Custom Styles</h3>
+    <p>Apply CSS‑like styling to headings, paragraphs, and code blocks for a polished look.</p>
+  </div>
+  <div>
+    <h3>Download Instantly</h3>
+    <p>Generate a PDF with a single click—no uploads, no back‑end.</p>
+  </div>
+  <div>
+    <h3>Open Source</h3>
+    <p>All logic runs in the browser; you can inspect and extend it freely.</p>
+  </div>
+</section>
+
+<section id="builder">
+  <h2 class="section-title">PDF Builder</h2>
+  <div id="pdf-builder">
+    <textarea id="source" placeholder="Enter markdown or plain text…"></textarea>
+    <div class="options">
+      <label><input type="checkbox" id="includeHeader" checked> Header</label>
+      <label><input type="checkbox" id="includeFooter" checked> Footer</label>
+      <label>Font Size <input type="range" id="fontSize" min="10" max="20" value="14"></label>
+    </div>
+    <button id="generate">Generate PDF</button>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <div class="faq-question">Is any data sent to a server?<span>+</span></div>
+    <div class="faq-answer">No. All processing happens locally in your browser.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question">Which browsers are supported?<span>+</span></div>
+    <div class="faq-answer">Modern browsers with ES6 support – Chrome, Edge, Firefox, Safari.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question">Can I style the PDF?<span>+</span></div>
+    <div class="faq-answer">Yes, use simple markdown or embed <code>@font-face</code> rules in the style panel.</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Get in Touch</h2>
+  <p style="text-align:center;">Have feedback or need help? Drop us a line at <a href="mailto:hello@pdfforge.dev">hello@pdfforge.dev</a>.</p>
+</section>
+
+<footer>
+  © 2026 PDF Forge • All rights reserved.
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* Navbar toggle */
+const hamburger=document.getElementById('hamburger');
+const navLinks=document.getElementById('nav-links');
+hamburger.addEventListener('click',()=>{navLinks.classList.toggle('active');});
+
+/* FAQ accordion */
+document.querySelectorAll('.faq-question').forEach(q=>{
+  q.addEventListener('click',()=>{q.parentElement.classList.toggle('active');});
+});
+
+/* Toast */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+/* PDF generation (mock) */
+document.getElementById('generate').addEventListener('click',()=>{
+  const src=document.getElementById('source').value.trim();
+  if(!src){showToast('Please add some content first.');return;}
+  // Simple mock: create a blob with the text and download as .pdf
+  const header=document.getElementById('includeHeader').checked;
+  const footer=document.getElementById('includeFooter').checked;
+  const size=document.getElementById('fontSize').value;
+  let content=`Header: ${header? 'Yes' : 'No'}\nFooter: ${footer? 'Yes' : 'No'}\nFont Size: ${size}px\n\n${src}`;
+  const blob=new Blob([content],{type:'application/pdf'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='document.pdf';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('PDF generated and downloaded!');
+});
+
+/* Scroll reveal */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity='1';
+      entry.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('section, .showcase, .grid > div').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.6s ease-out, transform 0.6s ease-out';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
