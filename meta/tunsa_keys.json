@@ -70,5 +70,13 @@
     "createdAt": 1798052143104,
     "updatedAt": 1798052143104,
     "version": 1
+  },
+  "7896ccf2f730860204d5d00ab1b7adaae2548c2e50cdb391bf8fde6513a9771c": {
+    "slug": "pulsewait",
+    "title": "PulseWait",
+    "owner": "as",
+    "createdAt": 1798115624318,
+    "updatedAt": 1798115624318,
+    "version": 1
   }
 }
