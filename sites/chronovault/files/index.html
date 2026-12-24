@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChronoVault – Timeless Precision, Exclusive Elegance</title>
+  <meta name="description" content="ChronoVault is a dark‑luxury boutique watchmaker presenting limited‑edition collections, handcrafted artistry, technical specifications, and private viewing appointments.">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body class="js-ready">
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner container">
+      <a href="#" class="brand">ChronoVault</a>
+      <button id="navToggle" class="nav-toggle btn btn-ghost" aria-label="Open menu">
+        <svg width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#sec1">Collections</a></li>
+        <li><a href="#sec2">Craftsmanship</a></li>
+        <li><a href="#sec3">Specs</a></li>
+        <li><a href="#sec4">Contact</a></li>
+      </ul>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer hidden">
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#sec1">Collections</a></li>
+        <li><a href="#sec2">Craftsmanship</a></li>
+        <li><a href="#sec3">Specs</a></li>
+        <li><a href="#sec4">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero reveal">
+    <div class="hero-grid container">
+      <div class="hero-showcase">
+        <div class="showcase-ring">
+          <svg viewBox="0 0 200 200" class="showcase-item">
+            <circle cx="100" cy="100" r="95" stroke="#e07a47" stroke-width="2" fill="none"/>
+            <text x="50%" y="55%" text-anchor="middle" fill="#f4efe8" font-family="Instrument Serif" font-size="24">ChronoVault</text>
+            <text x="50%" y="70%" text-anchor="middle" fill="#a89f94" font-family="Plus Jakarta Sans" font-size="12">Limited Edition</text>
+          </svg>
+        </div>
+        <div class="hero-showcase">
+          <svg viewBox="0 0 300 180" class="showcase-item">
+            <rect x="10" y="10" width="280" height="160" rx="20" fill="#151311" stroke="#e07a47" stroke-width="2"/>
+            <text x="50%" y="45%" text-anchor="middle" fill="#f4efe8" font-family="Instrument Serif" font-size="28">The Aurora</text>
+            <text x="50%" y="65%" text-anchor="middle" fill="#a89f94" font-family="Plus Jakarta Sans" font-size="14">18‑K Gold‑Plated, Sapphire Crystal</text>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Introducing</p>
+        <h1 class="hero-title">The Aurora Collection</h1>
+        <p class="hero-sub">Where midnight matte meets brushed steel, illuminated by an amber glow.</p>
+        <div class="cta-row">
+          <a href="#sec1" class="btn btn-primary">Explore Collection</a>
+          <a href="#sec4" class="btn btn-ghost">Book Private Viewing</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <p class="value">12</p>
+            <p class="label">Limited Pieces</p>
+          </div>
+          <div class="stat">
+            <p class="value">99‑Year Warranty</p>
+            <p class="label">Lifetime Assurance</p>
+          </div>
+          <div class="stat">
+            <p class="value">4‑5 Weeks</p>
+            <p class="label">Hand‑Assembly Time</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections Section -->
+  <section id="sec1" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Collections</p>
+        <h2 class="section-title">Masterpieces of Time</h2>
+        <p class="section-sub">Each chronometer is forged from the finest materials and calibrated to perfection.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active btn btn-ghost btn-sm" data-filter="All">All</button>
+        <button class="filter-btn btn btn-ghost btn-sm" data-filter="Aurora">Aurora</button>
+        <button class="filter-btn btn btn-ghost btn-sm" data-filter="Eclipse">Eclipse</button>
+        <button class="filter-btn btn btn-ghost btn-sm" data-filter="Vanguard">Vanguard</button>
+      </div>
+
+      <div class="card-grid">
+        <article class="card reveal" data-category="Aurora">
+          <div class="card-icon">
+            <svg width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#e07a47" stroke-width="2" fill="none"/></svg>
+          </div>
+          <h3 class="card-meta">Aurora – Midnight</h3>
+          <p class="card-price">$9,800</p>
+          <p class="card-tag">18K Rose Gold, Black DLC</p>
+        </article>
+        <article class="card reveal" data-category="Eclipse">
+          <div class="card-icon">
+            <svg width="48" height="48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" stroke="#e07a47" stroke-width="2" fill="none"/></svg>
+          </div>
+          <h3 class="card-meta">Eclipse – Solar</h3>
+          <p class="card-price">$12,300</p>
+          <p class="card-tag">Titanium, Solar‑Powered</p>
+        </article>
+        <article class="card reveal" data-category="Vanguard">
+          <div class="card-icon">
+            <svg width="48" height="48" aria-hidden="true"><polygon points="24,4 44,44 4,44" stroke="#e07a47" stroke-width="2" fill="none"/></svg>
+          </div>
+          <h3 class="card-meta">Vanguard – Chrono</h3>
+          <p class="card-price">$15,500</p>
+          <p class="card-tag">Carbon‑Fiber, Tourbillon</p>
+        </article>
+        <!-- Additional cards -->
+        <article class="card reveal" data-category="Aurora">
+          <div class="card-icon"><svg width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#e07a47" stroke-width="2" fill="none"/></svg></div>
+          <h3 class="card-meta">Aurora – Dawn</h3>
+          <p class="card-price">$10,200</p>
+          <p class="card-tag">White Gold, Mother‑of‑Pearl Dial</p>
+        </article>
+        <article class="card reveal" data-category="Eclipse">
+          <div class="card-icon"><svg width="48" height="48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" stroke="#e07a47" stroke-width="2" fill="none"/></svg></div>
+          <h3 class="card-meta">Eclipse – Lunar</h3>
+          <p class="card-price">$13,700</p>
+          <p class="card-tag">Ceramic, Moonphase</p>
+        </article>
+        <article class="card reveal" data-category="Vanguard">
+          <div class="card-icon"><svg width="48" height="48" aria-hidden="true"><polygon points="24,4 44,44 4,44" stroke="#e07a47" stroke-width="2" fill="none"/></svg></div>
+          <h3 class="card-meta">Vanguard – Apex</h3>
+          <p class="card-price">$16,900</p>
+          <p class="card-tag">Titanium, Skeletonized</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craftsmanship Section -->
+  <section id="sec2" class="section reveal">
+    <div class="container bento">
+      <div class="bento-item">
+        <h2 class="section-title">The Art of Horology</h2>
+        <p class="section-sub">Every ChronoVault timepiece is a symphony of engineering and artistry, assembled by master watchmakers.</p>
+        <ul class="quote-grid">
+          <li class="quote-card">
+            <p>“The balance wheel feels like a heartbeat; you can hear the precision.”</p>
+            <p class="quote-author">— Luca Moretti, Senior Horologist</p>
+          </li>
+          <li class="quote-card">
+            <p>“Our hand‑finishing process takes up to 200 hours per watch.”</p>
+            <p class="quote-author">— Elena Petrova, Lead Artisan</p>
+          </li>
+        </ul>
+      </div>
+      <div class="bento-wide">
+        <svg viewBox="0 0 400 250" class="showcase-item">
+          <rect x="20" y="20" width="360" height="210" rx="30" fill="#151311" stroke="#e07a47" stroke-width="2"/>
+          <text x="50%" y="45%" text-anchor="middle" fill="#f4efe8" font-family="Instrument Serif" font-size="28">Crafted by Hand</text>
+          <text x="50%" y="65%" text-anchor="middle" fill="#a89f94" font-family="Plus Jakarta Sans" font-size="14">From raw alloy to polished masterpiece</text>
+        </svg>
+      </div>
+      <div class="bento-item">
+        <h3 class="section-kicker">Materials</h3>
+        <p>We source 18‑karat gold, aerospace‑grade titanium, and ethically mined diamonds. Each component undergoes rigorous testing.</p>
+        <h3 class="section-kicker">Movement</h3>
+        <p>Our in‑house calibre combines a Swiss‑grade escapement with a proprietary silicon balance spring for unrivaled stability.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Specs Section -->
+  <section id="sec3" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Technical Specs</p>
+        <h2 class="section-title">Precision Engineered</h2>
+        <p class="section-sub">Detailed specifications for the Aurora Collection.</p>
+      </div>
+      <div class="bento">
+        <div class="bento-item">
+          <h3 class="section-kicker">Case</h3>
+          <ul>
+            <li>Diameter: 42 mm</li>
+            <li>Material: 18K Rose Gold</li>
+            <li>Water Resistance: 100 m</li>
+          </ul>
+        </div>
+        <div class="bento-item">
+          <h3 class="section-kicker">Dial</h3>
+          <ul>
+            <li>Finish: Sunburst enamel</li>
+            <li>Markers: Hand‑applied guilloché</li>
+            <li>Glass: Sapphire crystal with anti‑reflective coating</li>
+          </ul>
+        </div>
+        <div class="bento-item">
+          <h3 class="section-kicker">Movement</h3>
+          <ul>
+            <li>Calibre: CV‑01</li>
+            <li>Power Reserve: 80 hours</li>
+            <li>Frequency: 28,800 vph</li>
+          </ul>
+        </div>
+        <div class="bento-item">
+          <h3 class="section-kicker">Bracelet</h3>
+          <ul>
+            <li>Material: Alligator leather, hand‑stitched</li>
+            <li>Clasp: Deployant, brushed steel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & FAQ Section -->
+  <section id="sec4" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Private Viewing</p>
+        <h2 class="section-title">Reserve Your Exclusive Experience</h2>
+        <p class="section-sub">Schedule a private appointment at our atelier or ask any questions below.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q btn btn-ghost btn-sm" aria-expanded="false">What is the duration of a private viewing?</button>
+          <div class="faq-a hidden">
+            <p>Each session lasts approximately 90 minutes, allowing you to explore the collection and discuss customization options.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q btn btn-ghost btn-sm" aria-expanded="false">Do you offer bespoke modifications?</button>
+          <div class="faq-a hidden">
+            <p>Yes. Our artisans can tailor dial colors, case finishes, and strap materials to your preferences.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q btn btn-ghost btn-sm" aria-expanded="false">What is the warranty policy?</button>
+          <div class="faq-a hidden">
+            <p>All ChronoVault watches come with a 99‑year limited warranty covering mechanical defects.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q btn btn-ghost btn-sm" aria-expanded="false">How far in advance should I book?</button>
+          <div class="faq-a hidden">
+            <p>We recommend booking at least two weeks ahead to ensure availability of our master watchmakers.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+            <span class="form-err hidden">Please enter your name.</span>
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+            <span class="form-err hidden">Enter a valid email.</span>
+          </div>
+          <div class="field">
+            <label for="interest">I’m interested in</label>
+            <select id="interest" name="interest" required>
+              <option value="">Select an option</option>
+              <option value="viewing">Private Viewing</option>
+              <option value="custom">Bespoke Modification</option>
+              <option value="inquiry">General Inquiry</option>
+            </select>
+            <span class="form-err hidden">Please choose an option.</span>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <span class="form-err hidden">Message cannot be empty.</span>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+          <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid container">
+      <div>
+        <h3 class="brand">ChronoVault</h3>
+        <p>© 2024 ChronoVault. All rights reserved.</p>
+      </div>
+      <div>
+        <p class="section-kicker">Follow Us</p>
+        <ul class="nav-links">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Twitter</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="section-kicker">Contact</p>
+        <p>+1 (555) 012 3456</p>
+        <p>info@chronovault.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>Design by ChronoVault • Crafted with <svg width="12" height="12" aria-hidden="true"><path d="M6 0 L7 4 H11 L8 6 L9 10 L6 8 L3 10 L4 6 L1 4 H5 Z" fill="#e07a47"/></svg> passion.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

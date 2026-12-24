@@ -1,0 +1,15 @@
+{
+  "slug": "chronovault",
+  "title": "ChronoVault",
+  "type": "files",
+  "entryFile": "index.html",
+  "fileCount": 3,
+  "files": [
+    "index.html",
+    "styles.css",
+    "app.js"
+  ],
+  "source": "tunsa_agent",
+  "createdAt": 1798117243614,
+  "updatedAt": 1798117243614
+}
