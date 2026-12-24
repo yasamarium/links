@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Physics Project</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: #000; }
+  body {
+    min-height: 100vh;
+    padding: 6vh 20px 40px;
+    color: #f5f5f5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 440px; margin: 0 auto; }
+  input {
+    width: 100%;
+    height: 64px;
+    background: #0c0c0c;
+    border: 1px solid #262626;
+    border-radius: 16px;
+    color: #fff;
+    font: inherit;
+    font-size: 22px;
+    text-align: center;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  input:focus { border-color: #6b6b6b; box-shadow: 0 0 0 4px rgba(255, 255, 255, .07); }
+  input::placeholder { color: #777; font-size: 16px; }
+  #result {
+    display: none;
+    margin-top: 16px;
+    padding: 26px 24px;
+    background: #0c0c0c;
+    border: 1px solid #222;
+    border-radius: 16px;
+  }
+  #result.show { display: block; animation: rise .3s ease both; }
+  h1 {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #222;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+  }
+  h1:empty { display: none; }
+  p { color: #b4b4b4; font-size: 16px; line-height: 1.7; white-space: pre-line; }
+  h1:empty + p { text-align: center; }
+  noscript { display: block; margin-top: 24px; color: #999; text-align: center; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { #result.show { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <input id="roll" type="text" inputmode="numeric" autocomplete="off" maxlength="2" autofocus
+         placeholder="Samagam Roll Number" aria-label="Samagam Roll Number">
+  <div id="result" aria-live="polite">
+    <h1 id="title"></h1>
+    <p id="aim"></p>
+  </div>
+  <noscript>Open this file in Chrome or Safari</noscript>
+</main>
+
+<script>
+  const TOTAL_STUDENTS = 28;
+
+  const projects = [
+    "To study various factors on which the internal resistance/EMF of a cell depends.",
+    "To study the variations in current flowing in a circuit containing an LDR because of a variation:\n(a) In the power of the incandescent lamp, used to 'illuminate' the LDR (keeping all the lamps at a fixed distance).\n(b) In the distance of an incandescent lamp (of fixed power), used to 'illuminate' the LDR.",
+    "To find the refractive indices of (a) water (b) oil (transparent) using a plane mirror, an equiconvex lens (made from a glass of known refractive index) and an adjustable object needle.",
+    "To investigate the relation between the ratio of:\n(i) Input and output voltage, and\n(ii) Number of turns in the secondary coil and primary coil of a self-designed transformer.",
+    "To investigate the dependence of the angle of deviation on the angle of incidence using a hollow prism filled, one by one, with different transparent fluids.",
+    "To estimate the charge induced on each of the two identical styrofoam (or pith) balls suspended in a vertical plane by making use of Coulomb's law.",
+    "To study the factors on which the self-inductance of a coil depends by observing the effect of this coil, when put in series with a resistor/(bulb) in a circuit fed by an A.C. source of adjustable frequency.",
+    "To study the earth's magnetic field using a tangent galvanometer."
+  ];
+
+  const input = document.getElementById("roll");
+  const result = document.getElementById("result");
+  const title = document.getElementById("title");
+  const aim = document.getElementById("aim");
+  let timer;
+
+  function hide() {
+    result.classList.remove("show");
+  }
+
+  function show(roll) {
+    if (roll >= 1 && roll <= TOTAL_STUDENTS) {
+      // Roll 1 → Project 1 ... Roll 8 → Project 8, Roll 9 → Project 1, and so on
+      const index = (roll - 1) % projects.length;
+      title.textContent = "Project " + (index + 1);
+      aim.textContent = projects[index];
+    } else {
+      title.textContent = "";
+      aim.textContent = "Enter 1 – " + TOTAL_STUDENTS;
+    }
+    hide();
+    void result.offsetWidth; // restarts the animation
+    result.classList.add("show");
+  }
+
+  input.addEventListener("input", function () {
+    clearTimeout(timer);
+    input.value = input.value.replace(/\D/g, "");
+    const value = input.value;
+    const roll = Number(value);
+
+    if (value === "" || value === "0") {
+      hide();
+    } else if (value.length === 1 && roll * 10 <= TOTAL_STUDENTS) {
+      // 1 or 2 may be the start of 10–28, so wait briefly for a second digit
+      hide();
+      timer = setTimeout(function () { show(roll); }, 600);
+    } else {
+      show(roll);    }
+  });
+
+  // Tapping the box again selects the old number, so typing replaces it
+  input.addEventListener("focus", function () {
+    setTimeout(function () { input.select(); }, 0);
+  });
+</script>
+</body>
+</html>
