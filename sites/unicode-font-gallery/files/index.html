@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unicode Font Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --clr-bg:#090b0f;
+  --clr-surface:rgba(255,255,255,0.08);
+  --clr-accent:#4fd1c5;
+  --clr-text:#e5e7eb;
+  --clr-muted:#9ca3af;
+  --radius:8px;
+  --gap:1rem;
+  --font-display:"Space Grotesk",sans-serif;
+  --font-body:"Inter",sans-serif;
+  --font-mono:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--clr-bg);
+  color:var(--clr-text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{color:var(--clr-accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+img{max-width:100%;display:block;}
+button{
+  cursor:pointer;
+  font-family:inherit;
+  border:none;
+  background:var(--clr-accent);
+  color:#fff;
+  padding:.6rem 1.2rem;
+  border-radius:var(--radius);
+  transition:background .2s;
+}
+button:hover{background:#3ab7a4;}
+nav{
+  position:sticky;
+  top:0;
+  backdrop-filter:blur(12px);
+  background:rgba(9,11,15,0.85);
+  border-bottom:1px solid var(--clr-surface);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:var(--gap);
+  z-index:1000;
+}
+nav .logo{display:flex;align-items:center;gap:.5rem;}
+nav .logo svg{width:32px;height:32px;fill:var(--clr-accent);}
+nav ul{list-style:none;display:flex;gap:1.5rem;}
+nav ul li a{font-weight:600;color:var(--clr-text);}
+nav .cta{margin-left:auto;}
+nav .menu-toggle{display:none;background:none;color:var(--clr-text);font-size:1.5rem;}
+section{padding:calc(var(--gap)*2) var(--gap);}
+h1{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,4rem);font-weight:600;line-height:1.2;margin-bottom:.5rem;}
+h2{font-family:var(--font-display);font-size:clamp(1.75rem,4vw,2.5rem);font-weight:600;margin-bottom:.75rem;}
+p{margin-bottom:1rem;}
+.badge{
+  display:inline-block;background:var(--clr-accent);
+  color:#fff;padding:.2rem .6rem;border-radius:9999px;
+  font-size:.75rem;font-weight:500;margin-bottom:1rem;
+}
+.card{
+  background:var(--clr-surface);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.04);
+}
+.grid{display:grid;gap:var(--gap);}
+@media(min-width:768px){
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:767px){
+  nav ul{display:none;flex-direction:column;background:var(--clr-bg);position:absolute;top:100%;right:0;width:200px;padding:var(--gap);}
+  nav .menu-toggle{display:block;}
+  nav ul.show{display:flex;}
+}
+.toast{
+  position:fixed;bottom:1rem;right:1rem;background:var(--clr-accent);
+  color:#fff;padding:.75rem 1.2rem;border-radius:var(--radius);
+  opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;
+}
+.toast.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">
+    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/></svg>
+    <span>Unicode Font Gallery</span>
+  </div>
+  <ul id="nav-links">
+    <li><a href="#fonts">Fonts</a></li>
+    <li><a href="#metrics">Metrics</a></li>
+    <li><a href="#download">Download</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="cta">Get Started</button>
+  <button class="menu-toggle" aria-label="Menu">&#9776;</button>
+</nav>
+
+<section id="hero" class="grid-2" style="align-items:center;">
+  <div>
+    <span class="badge">NEW</span>
+    <h1>Explore the World of Special Unicode Fonts</h1>
+    <p>From mathematical symbols to ornamental scripts, browse, preview, and download curated Unicode‑rich typefaces that bring your designs to life.</p>
+    <button id="exploreBtn">Explore Fonts</button>
+  </div>
+  <div class="card" style="position:relative;">
+    <svg viewBox="0 0 200 200" style="width:100%;height:auto;">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--clr-accent)" stop-opacity=".8"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="90" fill="url(#glow)"/>
+      <text x="50%" y="55%" text-anchor="middle" fill="var(--clr-text)" font-family="var(--font-display)" font-size="24">𝕌𝔫𝔦𝔠𝔬𝔡𝔢</text>
+      <text x="50%" y="75%" text-anchor="middle" fill="var(--clr-muted)" font-family="var(--font-mono)" font-size="12">✦</text>
+    </svg>
+  </div>
+</section>
+
+<section id="fonts">
+  <h2>Font Showcase</h2>
+  <p>Select a category to view live previews of each font’s special Unicode range.</p>
+  <div class="grid-3" style="margin-bottom:var(--gap);">
+    <button class="tab active" data-target="math">Math & Symbols</button>
+    <button class="tab" data-target="ornamental">Ornamental</button>
+    <button class="tab" data-target="cjk">CJK Extras</button>
+    <button class="tab" data-target="emoji">Emoji‑Style</button>
+  </div>
+  <div id="font-panels">
+    <div class="font-panel" data-category="math">
+      <div class="card">
+        <h3>Math & Symbols</h3>
+        <pre style="font-family:var(--font-mono);font-size:1.2rem;">
+∑  ∏  √  ∞  ≈  ≠  ≤  ≥  ⊂  ⊃  ⊆  ⊇  ∈  ∉  ∅  ℵ  Ω  ℝ  ℤ
+        </pre>
+        <button class="download" data-font="MathSymbols">Download</button>
+      </div>
+    </div>
+    <div class="font-panel" data-category="ornamental" style="display:none;">
+      <div class="card">
+        <h3>Ornamental</h3>
+        <pre style="font-family:var(--font-mono);font-size:1.2rem;">
+❂ ✿ ✾ ✽ ✼ ✽ ✾ ❃ ❈ ❊ ❋ ✧ ✦ ✨
+        </pre>
+        <button class="download" data-font="Ornamental">Download</button>
+      </div>
+    </div>
+    <div class="font-panel" data-category="cjk" style="display:none;">
+      <div class="card">
+        <h3>CJK Extras</h3>
+        <pre style="font-family:var(--font-mono);font-size:1.2rem;">
+漢 字 ㊗️ ㊙️ ㊚ ㊛ ㊜ ㊝ ㊞ ㊟
+        </pre>
+        <button class="download" data-font="CJKExtras">Download</button>
+      </div>
+    </div>
+    <div class="font-panel" data-category="emoji" style="display:none;">
+      <div class="card">
+        <h3>Emoji‑Style</h3>
+        <pre style="font-family:var(--font-mono);font-size:1.2rem;">
+😀 🐱‍👤 🪄 🧩 🎨 🛸 🌌 🪐
+        </pre>
+        <button class="download" data-font="EmojiStyle">Download</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="metrics" class="grid-2">
+  <div class="card">
+    <h2>Why Choose Our Fonts?</h2>
+    <ul>
+      <li>✅ 100% Open‑Source licensing</li>
+      <li>✅ Full Unicode coverage for 5,000+ glyphs</li>
+      <li>✅ Optimized for web and print</li>
+      <li>✅ Tested across major browsers</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Community Stats</h2>
+    <p>Over <strong>12,340</strong> designers worldwide have downloaded our packs.</p>
+    <p>Average rating: <strong>4.9/5</strong> ⭐</p>
+  </div>
+</section>
+
+<section id="download">
+  <h2>Get the Fonts</h2>
+  <p>All fonts are bundled in a single ZIP. Click the button below to start your download.</p>
+  <button id="downloadAll">Download All Fonts</button>
+</section>
+
+<section id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="card">
+    <h3 class="accordion">Do I need a license?</h3>
+    <div class="panel"><p>All fonts are released under the SIL Open Font License – free for personal and commercial use.</p></div>
+    <h3 class="accordion">How do I install?</h3>
+    <div class="panel"><p>Extract the ZIP and double‑click the .ttf files on your OS, or add them via @font-face in CSS.</p></div>
+    <h3 class="accordion">Can I contribute?</h3>
+    <div class="panel"><p>Absolutely! Fork the repository on GitHub and submit pull requests.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <form id="contactForm" class="card" novalidate>
+    <label>Name<br><input type="text" name="name" required style="width:100%;padding:.5rem;margin-top:.25rem;"></label><br><br>
+    <label>Email<br><input type="email" name="email" required style="width:100%;padding:.5rem;margin-top:.25rem;"></label><br><br>
+    <label>Message<br><textarea name="message" rows="4" required style="width:100%;padding:.5rem;margin-top:.25rem;"></textarea></label><br><br>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer class="grid-2" style="background:var(--clr-bg);border-top:1px solid var(--clr-surface);">
+  <div>
+    <p>&copy; 2026 Unicode Font Gallery</p>
+  </div>
+  <div style="text-align:right;">
+    <a href="#hero">Back to top</a>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* Mobile menu */
+document.querySelector('.menu-toggle').addEventListener('click',()=> {
+  document.getElementById('nav-links').classList.toggle('show');
+});
+
+/* Tab navigation */
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=> {
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const target=btn.dataset.target;
+    document.querySelectorAll('.font-panel').forEach(p=>{
+      p.style.display = p.dataset.category===target ? 'block' : 'none';
+    });
+  });
+});
+
+/* Download simulation */
+function showToast(msg){
+  const toast=document.getElementById('toast');
+  toast.textContent=msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),3000);
+}
+document.querySelectorAll('.download').forEach(btn=>{
+  btn.addEventListener('click',()=>showToast(`Downloading ${btn.dataset.font}…`));
+});
+document.getElementById('downloadAll').addEventListener('click',()=>showToast('Downloading all fonts…'));
+
+/* Accordion */
+document.querySelectorAll('.accordion').forEach(acc=>{
+  acc.addEventListener('click',()=> {
+    const panel=acc.nextElementSibling;
+    const open=panel.style.display==='block';
+    panel.style.display=open?'none':'block';
+  });
+});
+
+/* Contact form validation */
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const form=e.target;
+  if(form.checkValidity()){
+    showToast('Message sent! Thank you.');
+    form.reset();
+  }else{
+    showToast('Please fill out all fields correctly.');
+  }
+});
+
+/* Scroll reveal */
+const observer=new IntersectionObserver((entries)=> {
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity='1';
+      entry.target.style.transform='translateY(0)';
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('section').forEach(sec=>{
+  sec.style.opacity='0';
+  sec.style.transform='translateY(20px)';
+  sec.style.transition='opacity .6s ease-out, transform .6s ease-out';
+  observer.observe(sec);
+});
+</script>
+</body>
+</html>
