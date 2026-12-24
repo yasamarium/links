@@ -1,0 +1,13 @@
+{
+  "slug": "pulsewait",
+  "title": "PulseWait",
+  "type": "files",
+  "entryFile": "index.html",
+  "fileCount": 1,
+  "files": [
+    "index.html"
+  ],
+  "source": "tunsa_agent",
+  "createdAt": 1798115623205,
+  "updatedAt": 1798115623205
+}
