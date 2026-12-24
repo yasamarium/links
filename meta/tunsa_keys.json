@@ -78,5 +78,13 @@
     "createdAt": 1798115624318,
     "updatedAt": 1798115624318,
     "version": 1
+  },
+  "28f2ce759c9d9efeae16b6d1acf550d67c757dd3eb3071dfd65bcc8ca83cfa21": {
+    "slug": "pulsemob",
+    "title": "PulseMob",
+    "owner": "as",
+    "createdAt": 1798115798082,
+    "updatedAt": 1798115798082,
+    "version": 1
   }
 }
